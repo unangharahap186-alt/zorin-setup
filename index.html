@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zorin OS Setup — habis inul, tinggal copy</title>
+<meta name="description" content="Setup Zorin OS 18.2 Core setelah install ulang: dock auto-hide, Super+V clipboard, screenshot Super+Shift+S, thumbnail video, volume zona merah, debloat.">
+<style>
+:root{--bg:#0b1020;--card:#141b31;--card2:#10172a;--text:#eef2ff;--muted:#a7b0cc;--accent:#7c6cff;--accent2:#37d0c4;--warn:#ffb020;--border:#263154;--code:#070b16}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#2b2160 0,transparent 60%),radial-gradient(700px 420px at -10% 10%,#0d3b3a 0,transparent 55%),var(--bg);color:var(--text);line-height:1.65}
+.wrap{max-width:920px;margin:0 auto;padding:28px 18px 72px}
+.hero{padding:44px 0 8px}.pill{display:inline-block;padding:5px 12px;border:1px solid var(--border);border-radius:999px;color:var(--accent2);font-size:13px;font-weight:600;letter-spacing:.04em}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.08;margin:16px 0 12px;letter-spacing:-.02em}h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:18px;max-width:680px;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}.chip{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:6px 13px;font-size:14px}
+h2{font-size:26px;margin:42px 0 6px;letter-spacing:-.01em}.sub{color:var(--muted);margin:0 0 16px}
+.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.card h3{margin:0 0 6px;font-size:19px}.card p{color:var(--muted);margin:6px 0}.card ul{color:var(--muted);margin:8px 0;padding-left:20px}
+.warn{border-color:#5a4310;background:linear-gradient(180deg,#241b08,#1a1407)}.warn strong{color:var(--warn)}
+.note{border-color:#14532d;background:linear-gradient(180deg,#0c2016,#0a1a12)}.note strong{color:#4ade80}
+.cmd{position:relative;background:var(--code);border:1px solid var(--border);border-radius:14px;margin:14px 0 4px;overflow:hidden}
+.cmd pre{margin:0;padding:46px 16px 16px;overflow-x:auto;font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.7;color:#d7e3ff;white-space:pre}
+.copy{position:absolute;top:10px;right:10px;background:linear-gradient(90deg,var(--accent),#5a8cff);color:#fff;border:0;border-radius:999px;padding:7px 16px;font-weight:700;font-size:13px;cursor:pointer;letter-spacing:.03em}
+.copy:hover{filter:brightness(1.12)}.copy.ok{background:#16a34a}
+.tag{position:absolute;top:12px;left:14px;color:var(--accent2);font-size:12px;font-weight:700;letter-spacing:.08em}
+kbd{background:#1e2745;border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-family:inherit;font-size:.92em;white-space:nowrap}
+ol.steps{color:var(--muted);padding-left:22px}ol.steps li{margin:6px 0}
+footer{color:var(--muted);font-size:14px;margin-top:48px;border-top:1px solid var(--border);padding-top:18px}
+a{color:var(--accent2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<span class="pill">ZORIN OS 18.2 CORE · HABIS INUL</span>
+<h1>Setup Zorin,<br><span class="grad">tinggal copy-paste.</span></h1>
+<p class="lead">Setup kecil yang saya pakai setelah install ulang Zorin OS. Klik tombol copy, paste ke Terminal, Enter. Satu kotak = copy semua isinya sekaligus.</p>
+<div class="chips">
+<span class="chip">Dock bawah auto-hide</span><span class="chip">Screenshot <kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span><span class="chip">Clipboard <kbd>Super</kbd>+<kbd>V</kbd></span><span class="chip">Thumbnail video</span><span class="chip">Volume zona merah</span><span class="chip">Debloat</span>
+</div>
+</header>
+
+<div class="card warn"><strong>⚠ Peringatan debloat:</strong>
+<p>Command debloat benar-benar menghapus LibreOffice, Brasero, Rhythmbox, Simple Scan, Totem, dan Evolution. Kalau masih memakai salah satunya, jangan jalankan bagian debloat, atau hapus nama paketnya dari command <code>apt purge</code>.</p></div>
+
+<h2>Copy semua sekaligus</h2>
+<p class="sub">Mau semuanya dalam sekali jalan? Ini dia. Paste, Enter, tunggu selesai, lalu logout-login.</p>
+<div class="cmd"><span class="tag">COPY SEMUA</span><button class="copy" data-copy="cmd-all">COPY SEMUA</button>
+<pre id="cmd-all">sudo apt update &amp;&amp; sudo apt install -y gnome-shell-extension-zorin-dash gnome-shell-extension-manager ffmpegthumbnailer gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav &amp;&amp; gsettings set org.gnome.shell.keybindings show-screenshot-ui "['&lt;Super&gt;&lt;Shift&gt;s']" &amp;&amp; gsettings set org.gnome.shell.keybindings toggle-message-tray "[]" &amp;&amp; gsettings set org.gnome.desktop.sound allow-volume-above-100-percent true &amp;&amp; sudo add-apt-repository -y ppa:saikatnjm/superv &amp;&amp; sudo apt install -y superv &amp;&amp; sudo apt purge -y 'libreoffice*' brasero brasero-cdrkit rhythmbox simple-scan totem evolution evolution-plugin-bogofilter evolution-plugin-pstimport &amp;&amp; sudo apt autoremove --purge -y &amp;&amp; rm -rf ~/.cache/thumbnails/* &amp;&amp; nautilus -q</pre></div>
+
+<h2>Atau satu-satu</h2>
+<p class="sub">Cuma mau sebagian? Ambil nomor yang dibutuhkan saja.</p>
+
+<div class="card"><h3>1. Update daftar paket</h3><p>Memperbarui daftar paket sebelum install aplikasi.</p>
+<div class="cmd"><span class="tag">COPY 1</span><button class="copy" data-copy="cmd-1">COPY 1</button><pre id="cmd-1">sudo apt update</pre></div></div>
+
+<div class="card"><h3>2. Install ZorinDash dan Extension Manager</h3>
+<ul><li><strong>ZorinDash</strong>: dock/taskbar bawah ala macOS yang auto-hide.</li><li><strong>Extension Manager</strong>: menyalakan/mematikan extension GNOME.</li></ul>
+<p>Command ini baru memasang, belum menyalakan. Setelah itu: logout-login → buka <strong>Extension Manager</strong> → tab <strong>Installed</strong> → nyalakan <strong>ZorinDash</strong> → matikan <strong>Zorin Taskbar</strong> bawaan supaya tidak dobel.</p>
+<div class="cmd"><span class="tag">COPY 2</span><button class="copy" data-copy="cmd-2">COPY 2</button><pre id="cmd-2">sudo apt install -y gnome-shell-extension-zorin-dash gnome-shell-extension-manager</pre></div></div>
+
+<div class="card"><h3>3. Screenshot pakai Super+Shift+S</h3><p>Mirip Snipping Tool di Windows.</p>
+<div class="cmd"><span class="tag">COPY 3</span><button class="copy" data-copy="cmd-3">COPY 3</button><pre id="cmd-3">gsettings set org.gnome.shell.keybindings show-screenshot-ui "['&lt;Super&gt;&lt;Shift&gt;s']"</pre></div></div>
+
+<div class="card"><h3>4. Matikan fungsi bawaan Super+V</h3><p>Bawaan GNOME, <kbd>Super</kbd>+<kbd>V</kbd> membuka notifikasi/kalender. Dimatikan supaya bisa dipakai clipboard history.</p>
+<div class="cmd"><span class="tag">COPY 4</span><button class="copy" data-copy="cmd-4">COPY 4</button><pre id="cmd-4">gsettings set org.gnome.shell.keybindings toggle-message-tray "[]"</pre></div></div>
+
+<div class="card"><h3>5. Install SuperV untuk clipboard history</h3>
+<p><strong>SuperV</strong> adalah clipboard history ala Win+V. Tekan <kbd>Super</kbd>+<kbd>V</kbd>, pilih teks/gambar yang pernah dicopy, lalu paste. Dipasang dari PPA pihak ketiga <code>ppa:saikatnjm/superv</code>. Dua baris di bawah copy sekaligus, paste, Enter — jalan satu-satu otomatis.</p>
+<div class="cmd"><span class="tag">COPY 5</span><button class="copy" data-copy="cmd-5">COPY 5</button><pre id="cmd-5">sudo add-apt-repository -y ppa:saikatnjm/superv
+sudo apt install -y superv</pre></div>
+<div class="card note" style="margin:14px 0 0"><strong>Catatan SuperV:</strong>
+<p>setelah install, buka SuperV sekali dari menu aplikasi, lalu hidupkan/enable kalau ada tombolnya. Logout lalu login lagi bila <kbd>Super</kbd>+<kbd>V</kbd> belum jalan, baru tes Super+V. Kalau langsung bisa tanpa dibuka dulu, aman, lanjut saja.</p></div></div>
+
+<div class="card"><h3>6. Thumbnail video di file manager</h3>
+<ul><li><code>ffmpegthumbnailer</code> + plugin GStreamer: thumbnail video muncul.</li><li><code>rm -rf ~/.cache/thumbnails/*</code>: hapus cache thumbnail lama.</li><li><code>nautilus -q</code>: restart file manager, tidak perlu logout.</li></ul>
+<div class="cmd"><span class="tag">COPY 6</span><button class="copy" data-copy="cmd-6">COPY 6</button><pre id="cmd-6">sudo apt install -y ffmpegthumbnailer gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav
+rm -rf ~/.cache/thumbnails/*
+nautilus -q</pre></div></div>
+
+<div class="card"><h3>7. Volume lewat 100% sampai zona merah</h3><p>Slider volume bisa digeser melewati 100%, berguna kalau suara laptop terasa terlalu kecil.</p>
+<div class="cmd"><span class="tag">COPY 7</span><button class="copy" data-copy="cmd-7">COPY 7</button><pre id="cmd-7">gsettings set org.gnome.desktop.sound allow-volume-above-100-percent true</pre></div></div>
+
+<div class="card"><h3>8. Debloat aplikasi bawaan</h3>
+<ul><li><strong>LibreOffice</strong> — office suite</li><li><strong>Brasero</strong> — bakar CD/DVD, bikin ISO</li><li><strong>Rhythmbox</strong> — pemutar musik lokal</li><li><strong>Simple Scan</strong> — scan dokumen</li><li><strong>Totem</strong> — pemutar video bawaan (saya pakai VLC)</li><li><strong>Evolution</strong> — email/kalender/kontak ala Outlook</li></ul>
+<p><code>evolution-data-server</code> sengaja tidak dihapus, masih dipakai layanan kalender/kontak GNOME.</p>
+<div class="cmd"><span class="tag">COPY 8</span><button class="copy" data-copy="cmd-8">COPY 8</button><pre id="cmd-8">sudo apt purge -y 'libreoffice*' brasero brasero-cdrkit rhythmbox simple-scan totem evolution evolution-plugin-bogofilter evolution-plugin-pstimport
+sudo apt autoremove --purge -y</pre></div></div>
+
+<h2>Setelah command selesai</h2>
+<ol class="steps">
+<li>Logout, lalu login lagi.</li>
+<li>Buka <strong>Extension Manager</strong>, nyalakan <strong>ZorinDash</strong>, matikan <strong>Zorin Taskbar</strong>.</li>
+<li>Buka aplikasi <strong>SuperV</strong> sekali, hidupkan/enable kalau ada tombolnya.</li>
+<li>Tes <kbd>Super</kbd>+<kbd>V</kbd> untuk clipboard history.</li>
+<li>Tes <kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> untuk screenshot.</li>
+<li>Buka folder berisi video, cek thumbnail.</li>
+<li>Geser slider volume melewati 100%, cek zona merah.</li>
+</ol>
+
+<h2>Mengembalikan shortcut bawaan</h2>
+<p class="sub">Super+V balik membuka notifikasi/kalender:</p>
+<div class="cmd"><span class="tag">COPY</span><button class="copy" data-copy="cmd-r1">COPY</button><pre id="cmd-r1">gsettings reset org.gnome.shell.keybindings toggle-message-tray</pre></div>
+<p class="sub" style="margin-top:14px">Screenshot balik ke bawaan:</p>
+<div class="cmd"><span class="tag">COPY</span><button class="copy" data-copy="cmd-r2">COPY</button><pre id="cmd-r2">gsettings reset org.gnome.shell.keybindings show-screenshot-ui</pre></div>
+
+<footer>Setup pribadi setelah install ulang, bukan setup minimal untuk semua orang. SuperV dari PPA pihak ketiga. Ada rekomendasi aplikasi/extension/shortcut lain yang berguna? Kabari saja.</footer>
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.dataset.copy).innerText;
+    function done(){var o=b.textContent;b.textContent='TERSALIN ✓';b.classList.add('ok');setTimeout(function(){b.textContent=o;b.classList.remove('ok')},1600)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback()})}else{fallback()}
+    function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}
+  });
+});
+</script>
+</body>
+</html>
